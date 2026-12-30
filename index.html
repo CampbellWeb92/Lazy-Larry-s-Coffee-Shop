@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore Lazy Larry's Coffee Shop menu of freshly brewed coffee, iced favourites and freshly baked 200g cookie bags." />
+  <meta name="theme-color" content="#39586a" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Lazy Larry's Coffee Shop | Coffee & Freshly Baked Cookies" />
+  <meta property="og:description" content="Good coffee, great vibes and freshly baked cookies. Browse the complete Lazy Larry's menu." />
+  <meta property="og:image" content="images/logo.webp" />
+  <meta property="og:image:alt" content="Lazy Larry's Coffee Shop logo" />
+  <meta property="og:site_name" content="Lazy Larry's Coffee Shop" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lazy Larry's Coffee Shop" />
+  <meta name="twitter:description" content="Fresh coffee, iced favourites and homemade cookie bags." />
+  <meta name="twitter:image" content="images/logo.webp" />
+
+  <link rel="icon" type="image/png" sizes="64x64" href="images/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Fredoka:wght@400;500;600;700&family=Luckiest+Guy&display=swap" rel="stylesheet" />
+
+  <title>Lazy Larry's Coffee Shop | Coffee & Freshly Baked Cookies</title>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Lazy Larry's Coffee Shop",
+    "description": "A relaxed coffee shop serving freshly brewed coffee, iced favourites and freshly baked cookies.",
+    "image": "images/logo.webp",
+    "priceRange": "R",
+    "servesCuisine": ["Coffee", "Cookies"],
+    "hasMenu": "#menu",
+    "telephone": "+27 82 123 4567",
+    "email": "info@lazylLarrys.co.za",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1 Sloth Ave",
+      "addressLocality": "Green Forest",
+      "addressCountry": "World"
+    },
+    "sameAs": [
+      "https://instagram.com/lazyl_Larrys",
+      "https://facebook.com/lazylLarrys"
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --blue: #39586a;
+      --blue-soft: #486a7c;
+      --yellow: #d9b77d;
+      --yellow-soft: #e8d1a6;
+      --green: #405d4d;
+      --green-soft: #607d67;
+      --brown: #604638;
+      --brown-soft: #845e45;
+      --black: #292422;
+      --cream: #f7f1e7;
+      --white: #fffdf8;
+      --muted: #645b52;
+      --shadow: 0 18px 45px rgba(17, 17, 17, 0.18);
+      --radius: 24px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: "Fredoka", Arial, sans-serif;
+      color: var(--black);
+      line-height: 1.6;
+      background-image:
+        linear-gradient(rgba(255, 247, 232, 0.88), rgba(255, 247, 232, 0.88)),
+        url("images/bg.webp");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(96, 70, 56, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(96, 70, 56, 0.04) 1px, transparent 1px);
+      background-size: 42px 42px;
+      z-index: -1;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    a,
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 4px solid var(--yellow);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 10000;
+      padding: 10px 16px;
+      border-radius: 10px;
+      color: var(--white);
+      background: var(--black);
+      transform: translateY(-160%);
+      transition: transform 200ms ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    header {
+      position: relative;
+      color: white;
+      text-align: center;
+      padding: clamp(48px, 8vw, 75px) 18px clamp(60px, 9vw, 85px);
+      overflow: hidden;
+      background: #40332d;
+    }
+
+    header::before,
+    header::after {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      filter: blur(1px);
+      opacity: 0.25;
+      animation: headerFloat 8s ease-in-out infinite;
+    }
+
+    header::before {
+      top: -95px;
+      left: -70px;
+      background: var(--yellow);
+    }
+
+    header::after {
+      right: -95px;
+      bottom: -120px;
+      background: var(--blue);
+      animation-delay: 1.5s;
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 900ms ease both;
+    }
+
+    .logo {
+      width: clamp(135px, 38vw, 190px);
+      max-width: 80%;
+      border-radius: 50%;
+      margin-bottom: 22px;
+      border: 5px solid rgba(217, 183, 125, 0.85);
+      box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.08), var(--shadow);
+      transition: transform 350ms ease, box-shadow 350ms ease;
+      animation: logoPulse 3.5s ease-in-out infinite;
+    }
+
+    .logo:hover {
+      transform: scale(1.06) rotate(-2deg);
+      box-shadow: 0 5px 14px rgba(39,30,24,.16);
+    }
+
+    header h1 {
+      font-family: "Luckiest Guy", cursive;
+      color: var(--yellow);
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      line-height: 1.05;
+      letter-spacing: 2px;
+      text-shadow: none;
+    }
+
+    header p {
+      margin-top: 14px;
+      font-size: clamp(1rem, 2.4vw, 1.2rem);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-family: "Chewy", cursive;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1.1;
+      letter-spacing: 1px;
+      text-align: center;
+      color: var(--green);
+      text-shadow: none;
+      transition: transform 300ms ease, text-shadow 300ms ease;
+    }
+
+    h2:hover {
+      transform: scale(1.04) rotate(-1deg);
+      text-shadow: none;
+    }
+
+    h3,
+    .highlight strong,
+    .tagline,
+    nav a,
+    .btn {
+      font-family: "Fredoka", sans-serif;
+    }
+
+    .tagline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 22px;
+      padding: 10px 18px;
+      border: 1px solid rgba(217, 183, 125, 0.45);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.05);
+      color: var(--yellow-soft);
+      font-weight: 700;
+      max-width: 100%;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 11px 20px;
+      border: 2px solid transparent;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 250ms ease, box-shadow 250ms ease, background 250ms ease, color 250ms ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+    }
+
+    .btn-primary {
+      color: var(--black);
+      background: var(--yellow);
+      box-shadow: 0 5px 14px rgba(39,30,24,.16);
+    }
+
+    .btn-secondary {
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.62);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-secondary:hover {
+      color: var(--black);
+      background: var(--white);
+    }
+
+    .btn-blue {
+      color: var(--white);
+      background: var(--blue);
+      box-shadow: 0 5px 14px rgba(39,30,24,.16);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 14px;
+      text-align: center;
+      background: rgba(57, 88, 106, 0.94);
+      box-shadow: 0 10px 25px rgba(17, 17, 17, 0.18);
+      backdrop-filter: blur(12px);
+    }
+
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      border-radius: 999px;
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 250ms ease, background 250ms ease, color 250ms ease, box-shadow 250ms ease;
+    }
+
+    nav a:hover {
+      color: var(--black);
+      background: var(--yellow);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 14px rgba(39,30,24,.16);
+    }
+
+    main {
+      display: block;
+    }
+
+    section {
+      width: min(1120px, calc(100% - 32px));
+      padding: clamp(45px, 8vw, 70px) 0;
+      margin: auto;
+      scroll-margin-top: 90px;
+      
+    }
+
+    .section-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(96, 70, 56, 0.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      background-image: url('images/beans.webp');
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      color: white;
+      
+    }
+
+    .section-intro {
+      max-width: 760px;
+      margin: 0 auto 35px;
+      text-align: center;
+      color: black;
+      font-size: clamp(0.100rem, 4vw, 1.10rem);
+      
+      
+    }
+
+    .hero {
+      margin-top: -35px;
+      padding: clamp(32px, 7vw, 55px) clamp(18px, 5vw, 28px);
+      
+    }
+
+    .hero > p {
+      max-width: 760px;
+      margin: auto;
+      font-size: clamp(1rem, 3.3vw, 1.12rem);
+         display: flex;
+    align-items: center;
+    justify-content: center;
+    
+   
+    }
+
+    .highlight-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 35px;
+      color: black;
+    }
+
+    .highlight {
+      padding: 22px;
+      border: 1px solid rgba(217, 183, 125, 0.28);
+      border-radius: 20px;
+      background: #f6eee0;
+      box-shadow: 0 12px 28px rgba(17, 17, 17, 0.09);
+      transition: transform 300ms ease, box-shadow 300ms ease, border 300ms ease;
+    }
+
+    .highlight:hover {
+      transform: translateY(-8px);
+      border-color: var(--yellow);
+      box-shadow: 0 18px 35px rgba(17, 17, 17, 0.15);
+    }
+
+    .highlight strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--brown);
+      font-size: 1.08rem;
+    }
+
+    .menu-board {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+      gap: 24px;
+      padding: clamp(18px, 4vw, 34px);
+      border: 4px solid var(--yellow);
+      border-radius: 28px;
+      color: var(--white);
+      background: #302c28;
+      box-shadow: var(--shadow);
+    }
+
+    .menu-panel {
+      min-width: 0;
+      padding: clamp(16px, 3vw, 24px);
+      border: 1px solid rgba(217, 183, 125, 0.3);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .menu-panel h3 {
+      margin-bottom: 14px;
+      color: var(--yellow);
+      font-size: clamp(1.45rem, 3vw, 2rem);
+    }
+
+    .menu-note {
+      margin-bottom: 16px;
+      color: #f6ead7;
+    }
+
+    .menu-table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+    }
+
+    .menu-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 510px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .menu-table th,
+    .menu-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      text-align: left;
+    }
+
+    .menu-table th {
+      color: var(--yellow-soft);
+      background: rgba(57, 88, 106, 0.42);
+    }
+
+    .menu-table th:not(:first-child),
+    .menu-table td:not(:first-child) {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .menu-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .cookie-list,
+    .extras-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .cookie-list li,
+    .extras-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .cookie-list strong,
+    .extras-list strong {
+      color: var(--yellow-soft);
+      white-space: nowrap;
+    }
+
+    .extras-heading {
+      margin-top: 24px;
+    }
+
+    .original-menu-preview {
+      margin-top: 24px;
+      padding: 16px;
+      border: 1px solid rgba(96, 70, 56, 0.14);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .original-menu-preview summary {
+      cursor: pointer;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .menu-image-wrap {
+      position: relative;
+      max-width: 880px;
+      margin: 20px auto 0;
+      padding: 8px;
+      border-radius: 24px;
+      background: #53695b;
+      box-shadow: var(--shadow);
+    }
+
+    .menu-image {
+      display: block;
+      width: 100%;
+      border-radius: 17px;
+      background: var(--cream);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .gallery figure {
+      position: relative;
+      overflow: hidden;
+      border: 4px solid var(--yellow);
+      border-radius: 22px;
+      background: var(--black);
+      box-shadow: 0 12px 28px rgba(17, 17, 17, 0.16);
+      cursor: pointer;
+      transition: transform 320ms ease, box-shadow 320ms ease, border-color 320ms ease;
+    }
+
+    .gallery figure:focus-visible {
+      outline: 5px solid var(--blue-soft);
+      outline-offset: 5px;
+      transform: translateY(-6px);
+    }
+
+    .gallery figure::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(17, 17, 17, 0.72));
+      opacity: 0;
+      transition: opacity 320ms ease;
+    }
+
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      transition: transform 550ms ease, filter 320ms ease;
+    }
+
+    .gallery figcaption {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 15px;
+      z-index: 1;
+      color: var(--white);
+      font-weight: 800;
+      opacity: 0;
+      transform: translateY(10px);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+      transition: opacity 320ms ease, transform 320ms ease;
+    }
+
+    .gallery figcaption span {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--yellow-soft);
+    }
+
+    .gallery figure:hover {
+      transform: translateY(-10px);
+      border-color: var(--blue-soft);
+      box-shadow: 0 20px 38px rgba(17, 17, 17, 0.24);
+    }
+
+    .gallery figure:hover img {
+      transform: scale(1.1);
+      
+    }
+
+    .gallery figure:hover::after,
+    .gallery figure:hover figcaption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gallery-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(17, 17, 17, 0.82);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 220ms ease, visibility 220ms ease;
+    }
+
+    .gallery-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .gallery-modal-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(260px, 0.95fr) minmax(300px, 1.05fr);
+      width: min(900px, 100%);
+      max-height: min(720px, calc(100vh - 40px));
+      overflow: auto;
+      border: 4px solid var(--yellow);
+      border-radius: 28px;
+      background: var(--cream);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.48);
+      transform: translateY(18px) scale(0.98);
+      transition: transform 220ms ease;
+    }
+
+    .gallery-modal.is-open .gallery-modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .gallery-modal-image-wrap {
+      min-height: 360px;
+      background: var(--black);
+    }
+
+    .gallery-modal-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      object-fit: cover;
+    }
+
+    .gallery-modal-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(28px, 5vw, 50px);
+    }
+
+    .gallery-modal-kicker {
+      margin-bottom: 8px;
+      color: var(--blue);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .gallery-modal-title {
+      margin: 0 0 14px;
+      color: var(--green);
+      font-family: "Chewy", cursive;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.05;
+    }
+
+    .gallery-modal-description {
+      margin-bottom: 22px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .gallery-modal-price {
+      align-self: flex-start;
+      padding: 9px 14px;
+      border-radius: 999px;
+      color: var(--black);
+      font-weight: 800;
+      background: var(--yellow);
+      box-shadow: 0 5px 14px rgba(39,30,24,.16);
+    }
+
+    .gallery-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      color: var(--white);
+      font-size: 1.6rem;
+      line-height: 1;
+      cursor: pointer;
+      background: rgba(17, 17, 17, 0.78);
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .gallery-modal-close:hover {
+      transform: rotate(8deg) scale(1.06);
+      background: var(--blue);
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .contact-box {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(20px, 4vw, 34px);
+      border: 1px solid rgba(217, 183, 125, 0.35);
+      border-radius: 28px;
+      color: var(--white);
+      background: #38322e;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+    }
+
+
+
+    .contact-box > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+      gap: clamp(20px, 4vw, 34px);
+      align-items: start;
+    }
+
+    .contact-panel {
+      min-width: 0;
+      padding: clamp(20px, 4vw, 30px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.075);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .contact-panel-heading {
+      margin-bottom: 22px;
+    }
+
+    .contact-eyebrow {
+      display: inline-block;
+      margin-bottom: 7px;
+      color: var(--yellow-soft);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .contact-panel h3 {
+      color: var(--yellow);
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      line-height: 1.2;
+    }
+
+    .contact-panel-heading p {
+      margin-top: 8px;
+      color: #f7ead8;
+      font-size: 0.96rem;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 16px;
+      text-align: left;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .form-field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .form-field-full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      color: var(--yellow-soft);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 13px;
+      color: var(--black);
+      background: rgba(255, 255, 255, 0.96);
+      font: inherit;
+      transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .form-field input,
+    .form-field select {
+      min-height: 48px;
+      padding: 10px 13px;
+    }
+
+    .form-field textarea {
+      min-height: 140px;
+      padding: 12px 13px;
+      resize: vertical;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--yellow);
+      background: var(--white);
+      box-shadow: 0 0 0 4px rgba(217, 183, 125, 0.2);
+    }
+
+    .form-field input::placeholder,
+    .form-field textarea::placeholder {
+      color: #756b61;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .form-actions .btn {
+      border: 0;
+    }
+
+    .form-note {
+      color: #dfd4c6;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .form-status {
+      min-height: 24px;
+      color: var(--yellow-soft);
+      font-weight: 700;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .contact-card {
+      position: relative;
+      min-width: 0;
+      min-height: 132px;
+      padding: 18px 14px;
+      border: 1px solid rgba(217, 183, 125, 0.24);
+      border-radius: 17px;
+      color: var(--white);
+      text-align: center;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--yellow);
+      background: rgba(255, 255, 255, 0.11);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 9px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      color: var(--black);
+      background: var(--yellow);
+      box-shadow: 0 5px 14px rgba(39,30,24,.16);
+      font-size: 1.25rem;
+    }
+
+    .contact-card h3 {
+      margin-bottom: 4px;
+      color: var(--yellow-soft);
+      font-size: 1rem;
+    }
+
+    .contact-card p {
+      color: #f7f1e7;
+      font-size: 0.84rem;
+      line-height: 1.35;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-empty {
+      padding: 24px;
+      border: 1px dashed rgba(217, 183, 125, 0.55);
+      border-radius: 17px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .contact-empty h3 {
+      margin-bottom: 7px;
+      color: var(--yellow);
+    }
+
+    .contact-empty p {
+      color: #f7f1e7;
+    }
+
+    .larry {
+      position: fixed;
+      right: clamp(8px, 2vw, 20px);
+      bottom: clamp(8px, 2vw, 20px);
+      z-index: 9999;
+      width: clamp(100px, 11vw, 135px);
+      max-height: 30vh;
+      object-fit: contain;
+      pointer-events: none;
+      transition: opacity 600ms ease;
+      animation: larryFloat 3s ease-in-out infinite;
+    }
+
+    footer {
+      position: relative;
+      padding: 0;
+      border-top: 4px solid var(--yellow);
+      color: var(--white);
+      background: #2c2926;
+    }
+
+    .footer-inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: auto;
+      padding: clamp(42px, 7vw, 64px) 0 28px;
+      display: grid;
+      grid-template-columns: 1.3fr repeat(3, minmax(0, 1fr));
+      gap: clamp(24px, 4vw, 42px);
+      align-items: start;
+    }
+
+    .footer-brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 15px;
+    }
+
+    .footer-logo {
+      width: 64px;
+      height: 64px;
+      flex: 0 0 64px;
+      border: 3px solid var(--yellow);
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 5px 14px rgba(39,30,24,.16);
+    }
+
+    .footer-title {
+      color: var(--yellow);
+      font-family: "Chewy", cursive;
+      font-size: 1.45rem;
+      line-height: 1.05;
+    }
+
+    .footer-copy,
+    .footer-column p,
+    .footer-column a,
+    .footer-column li {
+      color: #f1e5d6;
+      font-size: 0.92rem;
+    }
+
+    .footer-copy {
+      max-width: 360px;
+    }
+
+    .footer-column h3 {
+      margin-bottom: 13px;
+      color: var(--yellow-soft);
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .footer-column ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .footer-column a {
+      text-decoration: none;
+      transition: color 180ms ease;
+    }
+
+    .footer-column a:hover {
+      color: var(--yellow);
+    }
+
+    .footer-detail {
+      display: grid;
+      gap: 8px;
+    }
+
+    .footer-note {
+      margin-top: 12px;
+      color: #cdbfae;
+      font-size: 0.8rem;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-bottom-inner {
+      width: min(1120px, calc(100% - 32px));
+      min-height: 66px;
+      margin: auto;
+      padding: 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: #d8ccbd;
+      font-size: 0.84rem;
+    }
+
+    .back-to-top {
+      color: var(--yellow-soft);
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 700ms ease, transform 700ms ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes headerFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(22px) scale(1.08); }
+    }
+
+    @keyframes larryFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    @keyframes logoPulse {
+      0%, 100% { scale: 1; }
+      50% { scale: 1.035; }
+    }
+
+    @media (max-width: 980px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .highlight-row {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-board {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .gallery-modal {
+        padding: 12px;
+      }
+
+      .gallery-modal-card {
+        grid-template-columns: 1fr;
+        max-height: calc(100vh - 24px);
+        border-radius: 22px;
+      }
+
+      .gallery-modal-image-wrap,
+      .gallery-modal-image {
+        min-height: 230px;
+        max-height: 42vh;
+      }
+
+      .gallery-modal-content {
+        padding: 26px 22px 30px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      body {
+        background-attachment: scroll;
+      }
+
+      section {
+        width: min(100% - 24px, 1120px);
+      }
+
+      header::before,
+      header::after {
+        width: 190px;
+        height: 190px;
+      }
+
+      nav {
+        padding: 10px 8px;
+        gap: 6px;
+      }
+
+      nav a {
+        flex: 1 1 calc(50% - 8px);
+        padding: 9px 8px;
+        font-size: 0.92rem;
+      }
+
+      .hero {
+        margin-top: -22px;
+      }
+
+      .menu-board {
+        padding: 12px;
+        border-width: 3px;
+        border-radius: 20px;
+      }
+
+      .menu-panel {
+        padding: 15px;
+        border-radius: 16px;
+      }
+
+      .gallery {
+        gap: 14px;
+      }
+
+      .gallery img {
+        height: 180px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-field-full {
+        grid-column: auto;
+      }
+
+      .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .footer-inner {
+        width: min(100% - 24px, 1120px);
+      }
+
+      .footer-bottom-inner {
+        width: min(100% - 24px, 1120px);
+      }
+
+      .larry {
+        width: 68px;
+        height: 68px;
+        bottom: max(8px, env(safe-area-inset-bottom));
+      }
+    }
+
+    @media (max-width: 480px) {
+      section {
+        width: min(100% - 18px, 1120px);
+        padding: 38px 0;
+      }
+
+      header {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      h2 {
+        font-size: clamp(1.9rem, 11vw, 2.7rem);
+      }
+
+      .tagline {
+        width: 100%;
+        font-size: 0.92rem;
+      }
+
+      .action-row {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      nav a {
+        font-size: 0.88rem;
+      }
+
+      .section-card,
+      .contact-box {
+        border-radius: 20px;
+      }
+
+      .highlight {
+        padding: 18px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery img {
+        height: 220px;
+      }
+
+      .gallery figcaption,
+      .gallery figure::after {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .contact-layout {
+        gap: 14px;
+      }
+
+      .contact-panel {
+        padding: 18px;
+        border-radius: 17px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-card {
+        min-height: 116px;
+      }
+
+      .form-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .form-actions .btn {
+        width: 100%;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+
+      .footer-bottom-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 360px) {
+      nav a {
+        flex-basis: 100%;
+      }
+
+      .gallery img {
+        height: 190px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    img, .hero, .gallery figure {
+      -webkit-touch-callout: none;
+      -webkit-user-drag: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .larry { aspect-ratio: 1; height: auto; }
+    .modal-open .larry, body:has(.contact-form :focus) .larry { visibility: hidden; }
+    .gallery figure:active img { transform: scale(1.04); }
+    .btn:active { transform: translateY(1px); }
+    @media (pointer: coarse) {
+      body { background-attachment: scroll; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header id="home">
+    <div class="header-content">
+      <img draggable="false" src="images/logo.webp" alt="Lazy Larry's Coffee Shop logo" class="logo" width="600" height="600" decoding="async" fetchpriority="high" />
+      <h1>Lazy Larry's Coffee Shop</h1>
+      <p>Good Coffee. Great Vibes. Freshly Baked Cookies.</p>
+      <div class="tagline">☕ Slow down. Sip better.</div>
+
+      <div class="action-row" aria-label="Quick actions">
+        <a class="btn btn-primary" href="#menu">View Menu</a>
+        <a class="btn btn-secondary" href="#gallery">Explore Coffee & Cookies</a>
+        <a class="btn btn-secondary" href="#contact">Contact Us</a>
+      </div>
+    </div>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main id="main-content">
+    <section>
+      <h2 id="welcome-heading">Welcome to Lazy Larry's</h2>
+    <p>
+        Relax, slow down, and enjoy quality coffee with freshly baked cookies.
+        From smooth lattes and cappuccinos to iced mocha and homemade cookies,
+        Lazy Larry's is your cozy coffee stop.
+      </p>
+    </section>
+
+    <section class="hero section-card reveal" aria-labelledby="welcome-heading">
+      
+
+      <div class="highlight-row">
+        <div class="highlight">
+          <strong>Freshly Brewed</strong>
+          Smooth coffee made for every mood.
+        </div>
+        <div class="highlight">
+          <strong>Cozy Atmosphere</strong>
+          A warm little stop for calm moments.
+        </div>
+        <div class="highlight">
+          <strong>Homemade Treats</strong>
+          Cookies packed in fresh 200g bags.
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="reveal" aria-labelledby="menu-heading">
+      <h2 id="menu-heading">Our Menu</h2>
+      <p class="section-intro">Choose from warm classics, iced favourites, freshly baked cookie bags and optional extras.</p>
+
+      <div class="menu-board">
+        <article class="menu-panel">
+          <h3>Coffee</h3>
+          <p class="menu-note">Available in regular and large sizes.</p>
+          <div class="menu-table-wrap">
+            <table class="menu-table">
+              <thead>
+                <tr>
+                  <th scope="col">Item</th>
+                  <th scope="col">Regular</th>
+                  <th scope="col">Large</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Espresso</td><td>R25</td><td>R35</td></tr>
+                <tr><td>Americano</td><td>R30</td><td>R40</td></tr>
+                <tr><td>Cappuccino</td><td>R38</td><td>R48</td></tr>
+                <tr><td>Flat White</td><td>R40</td><td>R50</td></tr>
+                <tr><td>Latte</td><td>R42</td><td>R52</td></tr>
+                <tr><td>Mocha</td><td>R48</td><td>R58</td></tr>
+                <tr><td>Iced Coffee</td><td>R45</td><td>R55</td></tr>
+                <tr><td>Mocha Iced Coffee</td><td>R55</td><td>R65</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="menu-panel">
+          <h3>Cookies</h3>
+          <p class="menu-note">Freshly baked 200g bags.</p>
+          <ul class="cookie-list">
+            <li><span>Ginger Cookies</span><strong>R55</strong></li>
+            <li><span>Chocolate Chip Cookies</span><strong>R60</strong></li>
+            <li><span>Shortbread Cookies</span><strong>R58</strong></li>
+            <li><span>Oatmeal Cookies</span><strong>R55</strong></li>
+          </ul>
+
+          <h3 class="extras-heading">Add Extras</h3>
+          <ul class="extras-list">
+            <li><span>Extra Espresso Shot</span><strong>R8</strong></li>
+            <li><span>Oat Milk</span><strong>R10</strong></li>
+            <li><span>Almond Milk</span><strong>R10</strong></li>
+            <li><span>Soy Milk</span><strong>R8</strong></li>
+            <li><span>Vanilla Syrup</span><strong>R8</strong></li>
+            <li><span>Caramel Syrup</span><strong>R8</strong></li>
+            <li><span>Hazelnut Syrup</span><strong>R8</strong></li>
+            <li><span>Whipped Cream</span><strong>R10</strong></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="action-row">
+        <a class="btn btn-blue" href="#contact">Ask About Availability</a>
+        <a class="btn btn-primary" href="#gallery">See Our Drinks & Treats</a>
+      </div>
+
+      <details class="original-menu-preview">
+        <summary>View the illustrated menu</summary>
+        <div class="menu-image-wrap">
+          <img draggable="false" src="images/menu.webp" alt="Illustrated Lazy Larry's Coffee Shop menu showing the same prices listed above" class="menu-image" width="1054" height="1492" loading="lazy" decoding="async" />
+        </div>
+      </details>
+    </section>
+
+    <section id="gallery" class="reveal" aria-labelledby="gallery-heading">
+      <h2 id="gallery-heading">Coffee & Cookies</h2>
+      <p class="section-intro">A closer look at our warm classics, iced favourites and freshly baked treats.</p>
+
+      <div class="gallery">
+        <figure tabindex="0" role="button" aria-haspopup="dialog" aria-label="View details for Latte Coffee" data-title="Latte Coffee" data-price="Regular R42 · Large R52" data-description="A smooth espresso blended with plenty of steamed milk and finished with a light layer of silky foam. Creamy, gentle and easy to enjoy."><img draggable="false" src="images/latte.webp" alt="Latte coffee with milk foam art" loading="lazy" decoding="async" /><figcaption>Latte Coffee<span>Click for details</span></figcaption></figure>
+        <figure tabindex="0" role="button" aria-haspopup="dialog" aria-label="View details for Cappuccino" data-title="Cappuccino" data-price="Regular R38 · Large R48" data-description="A balanced combination of espresso, warm steamed milk and a generous cap of creamy foam. Rich coffee flavour with a soft finish."><img draggable="false" src="images/cappuccino.webp" alt="Cappuccino with creamy foam" loading="lazy" decoding="async" /><figcaption>Cappuccino<span>Click for details</span></figcaption></figure>
+        <figure tabindex="0" role="button" aria-haspopup="dialog" aria-label="View details for Americano Coffee" data-title="Americano Coffee" data-price="Regular R30 · Large R40" data-description="Espresso lengthened with hot water for a clean, bold cup that keeps the coffee's aroma and depth without added milk."><img draggable="false" src="images/americano.webp" alt="Black Americano coffee" loading="lazy" decoding="async" /><figcaption>Americano Coffee<span>Click for details</span></figcaption></figure>
+        <figure tabindex="0" role="button" aria-haspopup="dialog" aria-label="View details for Espresso" data-title="Espresso" data-price="Regular R25 · Large R35" data-description="A concentrated shot with a full aroma, deep roasted character and a naturally rich crema. Small, strong and satisfying."><img draggable="false" src="images/espresso.webp" alt="Small cup of espresso" loading="lazy" decoding="async" /><figcaption>Espresso<span>Click for details</span></figcaption></figure>
+        <figure tabindex="0" role="button" aria-haspopup="dialog" aria-label="View details for Flat White" data-title="Flat White" data-price="Regular R40 · Large R50" data-description="Bold espresso combined with finely textured microfoam. Smoother than a cappuccino, with a stronger coffee taste than a latte."><img draggable="false" src="images/flat-white.webp" alt="Flat white coffee" loading="lazy" decoding="async" /><figcaption>Flat White<span>Click for details</span></figcaption></figure>
+        <figure tabindex="0" role="button" aria-haspopup="dialog" aria-label="View details for Mocha Coffee" data-title="Mocha Coffee" data-price="Regular R48 · Large R58" data-description="Espresso and chocolate brought together with steamed milk for a warm, creamy drink that is part coffee and part chocolate treat."><img draggable="false" src="images/mocha.webp" alt="Chocolate mocha coffee" loading="lazy" decoding="async" /><figcaption>Mocha Coffee<span>Click for details</span></figcaption></figure>
+        <figure tabindex="0" role="button" aria-haspopup="dialog" aria-label="View details for Iced Coffee" data-title="Iced Coffee" data-price="Regular R45 · Large R55" data-description="Chilled coffee served over ice for a cool and refreshing pick-me-up. Smooth, energising and ideal for warmer days."><img draggable="false" src="images/iced-coffee.webp" alt="Cold iced coffee" loading="lazy" decoding="async" /><figcaption>Iced Coffee<span>Click for details</span></figcaption></figure>
+        <figure tabindex="0" role="button" aria-haspopup="dialog" aria-label="View details for Mocha Iced Coffee" data-title="Mocha Iced Coffee" data-price="Regular R55 · Large R65" data-description="A cold blend of coffee and chocolate served over ice. Refreshing and creamy with a deliciously indulgent mocha flavour."><img draggable="false" src="images/mocha-iced-coffee.webp" alt="Iced mocha coffee with chocolate" loading="lazy" decoding="async" /><figcaption>Mocha Iced Coffee<span>Click for details</span></figcaption></figure>
+        <figure tabindex="0" role="button" aria-haspopup="dialog" aria-label="View details for Ginger Cookies" data-title="Ginger Cookies" data-price="Fresh 200g bag · R55" data-description="Freshly baked cookies with a warm ginger-spice flavour and a satisfying bite. A comforting partner for coffee or tea."><img draggable="false" src="images/ginger-cookies.webp" alt="Freshly baked ginger cookies" loading="lazy" decoding="async" /><figcaption>Ginger Cookies<span>Click for details</span></figcaption></figure>
+        <figure tabindex="0" role="button" aria-haspopup="dialog" aria-label="View details for Chocolate Chip Cookies" data-title="Chocolate Chip Cookies" data-price="Fresh 200g bag · R60" data-description="Classic buttery cookies filled with chocolate chips. Sweet, familiar and made for dunking into your favourite warm drink."><img draggable="false" src="images/chocolate-chip-cookies.webp" alt="Freshly baked chocolate chip cookies" loading="lazy" decoding="async" /><figcaption>Chocolate Chip Cookies<span>Click for details</span></figcaption></figure>
+        <figure tabindex="0" role="button" aria-haspopup="dialog" aria-label="View details for Shortbread Cookies" data-title="Shortbread Cookies" data-price="Fresh 200g bag · R58" data-description="Rich, buttery shortbread with a delicate crumbly texture. Simple, smooth and perfect beside a cappuccino or latte."><img draggable="false" src="images/shortbread-cookies.webp" alt="Freshly baked shortbread cookies" loading="lazy" decoding="async" /><figcaption>Shortbread Cookies<span>Click for details</span></figcaption></figure>
+        <figure tabindex="0" role="button" aria-haspopup="dialog" aria-label="View details for Oatmeal Cookies" data-title="Oatmeal Cookies" data-price="Fresh 200g bag · R55" data-description="Hearty oat cookies with a lightly sweet, homestyle taste and plenty of texture. A wholesome-feeling treat for any time of day."><img draggable="false" src="images/oatmeal-cookies.webp" alt="Freshly baked oatmeal cookies" loading="lazy" decoding="async" /><figcaption>Oatmeal Cookies<span>Click for details</span></figcaption></figure>
+      </div>
+    </section>
+
+    <div id="gallery-modal" class="gallery-modal" role="dialog" aria-modal="true" aria-labelledby="gallery-modal-title" aria-describedby="gallery-modal-description" hidden>
+      <article class="gallery-modal-card">
+        <button id="gallery-modal-close" class="gallery-modal-close" type="button" aria-label="Close image details">×</button>
+        <div class="gallery-modal-image-wrap">
+          <img draggable="false" id="gallery-modal-image" class="gallery-modal-image" src="" alt="" />
+        </div>
+        <div class="gallery-modal-content">
+          <p class="gallery-modal-kicker">Coffee &amp; Cookies</p>
+          <h3 id="gallery-modal-title" class="gallery-modal-title"></h3>
+          <p id="gallery-modal-description" class="gallery-modal-description"></p>
+          <p id="gallery-modal-price" class="gallery-modal-price"></p>
+        </div>
+      </article>
+    </div>
+
+    <section id="contact" class="reveal" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact Us</h2>
+      <p id="contact-intro" class="section-intro">Send an enquiry, place an order, or use one of the quick contact options.</p>
+
+      <div class="contact-box">
+        <div class="contact-layout">
+          <div class="contact-panel">
+            <div class="contact-panel-heading">
+              <span class="contact-eyebrow">Quick enquiry</span>
+              <h3>How can we help?</h3>
+              <p>Complete the form and your message will open in WhatsApp, ready for you to review and send.</p>
+            </div>
+
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="contact-name">Your name *</label>
+                  <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="e.g. Alex" required />
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-phone">Phone number</label>
+                  <input id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 082 123 4567" />
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-email">Email address</label>
+                  <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-topic">What is this about?</label>
+                  <select id="contact-topic" name="topic">
+                    <option value="General enquiry">General enquiry</option>
+                    <option value="Coffee order">Coffee order</option>
+                    <option value="Cookie order">Cookie order</option>
+                    <option value="Menu availability">Menu availability</option>
+                    <option value="Directions or opening hours">Directions or opening hours</option>
+                  </select>
+                </div>
+
+                <div class="form-field form-field-full">
+                  <label for="contact-message">Message *</label>
+                  <textarea id="contact-message" name="message" placeholder="Tell us what you would like to order or ask..." required></textarea>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Send via WhatsApp</button>
+                <button class="btn btn-secondary" type="reset">Clear form</button>
+              </div>
+
+              <p class="form-note">This static website does not store your information. You will confirm the message in WhatsApp before it is sent.</p>
+              <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <aside class="contact-panel" aria-labelledby="quick-contact-heading">
+            <div class="contact-panel-heading">
+              <span class="contact-eyebrow">Other options</span>
+              <h3 id="quick-contact-heading">Reach Lazy Larry's</h3>
+              <p>Choose the contact method that works best for you.</p>
+            </div>
+
+            <div id="contact-grid" class="contact-grid" aria-live="polite"></div>
+
+            <div id="contact-empty" class="contact-empty" hidden>
+              <h3>Contact details unavailable</h3>
+              <p>Add contact information in the BUSINESS CONTACT SETTINGS section to display the contact links.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="footer-inner">
+      <div class="footer-column">
+        <div class="footer-brand-mark">
+          <img draggable="false" src="images/logo.webp" alt="" class="footer-logo" width="600" height="600" loading="lazy" decoding="async" />
+          <div class="footer-title">Lazy Larry's<br />Coffee Shop</div>
+        </div>
+        <p class="footer-copy">Good coffee, relaxed vibes and freshly baked cookies made for slow, happy moments.</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Menu & Prices</a></li>
+          <li><a href="#gallery">Coffee & Cookies</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Contact</h3>
+        <div class="footer-detail">
+          <a id="footer-phone" href="#contact">Phone details</a>
+          <a id="footer-email" href="#contact">Email details</a>
+          <a id="footer-address" href="#contact">Address details</a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h3>Opening Hours</h3>
+        <div id="footer-hours" class="footer-detail">
+          <p>Monday–Friday: 07:00–17:00</p>
+          <p>Saturday–Sunday: 08:00–15:00</p>
+        </div>
+        <p class="footer-note">Please confirm availability before travelling or placing a large order.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <p>© <span id="current-year">2026</span> Lazy Larry's Coffee Shop. All rights reserved.</p>
+        <a class="back-to-top" href="#home">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <img draggable="false" id="larry" src="images/wave.webp" alt="" aria-hidden="true" class="larry" width="600" height="600" decoding="async" />
+
+  <script>
+    // Deter ordinary image saving without disabling page or link menus.
+    for (const type of ["contextmenu", "dragstart"]) {
+      document.addEventListener(type, event => {
+        if (event.target.closest("img, .hero, .gallery figure")) event.preventDefault();
+      });
+    }
+
+    const galleryModal = document.getElementById("gallery-modal");
+    const galleryModalCard = galleryModal.querySelector(".gallery-modal-card");
+    const galleryModalClose = document.getElementById("gallery-modal-close");
+    const galleryModalImage = document.getElementById("gallery-modal-image");
+    const galleryModalTitle = document.getElementById("gallery-modal-title");
+    const galleryModalDescription = document.getElementById("gallery-modal-description");
+    const galleryModalPrice = document.getElementById("gallery-modal-price");
+    const galleryItems = document.querySelectorAll(".gallery figure");
+    let lastGalleryTrigger = null;
+
+    function openGalleryModal(item) {
+      const image = item.querySelector("img");
+      lastGalleryTrigger = item;
+      galleryModalImage.src = image.currentSrc || image.src;
+      galleryModalImage.alt = image.alt;
+      galleryModalTitle.textContent = item.dataset.title;
+      galleryModalDescription.textContent = item.dataset.description;
+      galleryModalPrice.textContent = item.dataset.price;
+      galleryModal.hidden = false;
+      document.body.classList.add("modal-open");
+
+      void galleryModal.offsetWidth;
+      window.requestAnimationFrame(() => {
+        galleryModal.classList.add("is-open");
+        galleryModalClose.focus();
+      });
+    }
+
+    function closeGalleryModal() {
+      galleryModal.classList.remove("is-open");
+      document.body.classList.remove("modal-open");
+
+      window.setTimeout(() => {
+        galleryModal.hidden = true;
+        galleryModalImage.src = "";
+        if (lastGalleryTrigger) lastGalleryTrigger.focus();
+      }, 220);
+    }
+
+    galleryItems.forEach((item) => {
+      item.addEventListener("click", () => openGalleryModal(item));
+      item.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openGalleryModal(item);
+        }
+      });
+    });
+
+    galleryModalClose.addEventListener("click", closeGalleryModal);
+
+    galleryModal.addEventListener("click", (event) => {
+      if (!galleryModalCard.contains(event.target)) closeGalleryModal();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !galleryModal.hidden) closeGalleryModal();
+    });
+
+    /*
+      BUSINESS CONTACT SETTINGS
+      -------------------------
+      These are sample details for this demonstration website.
+      Replace them later if the site is adapted for a real coffee shop.
+      A contact card only appears when its value has been completed.
+    */
+    const businessContact = {
+      phoneDisplay: "082 123 4567",
+      phoneLink: "+27821234567",
+      whatsappNumber: "27821234567",
+      email: "info@lazylLarrys.co.za",
+      addressDisplay: "1 Sloth Ave, Green Forest, World",
+      addressQuery: "1 Sloth Ave, Green Forest, World",
+      instagramHandle: "@lazyl_Larrys",
+      instagramUrl: "https://instagram.com/lazyl_Larrys",
+      facebookLabel: "Lazy Larry's Coffee Shop",
+      facebookUrl: "https://facebook.com/lazylLarrys",
+      weekdayHours: "Monday–Friday: 07:00–17:00",
+      weekendHours: "Saturday–Sunday: 08:00–15:00"
+    };
+
+    const contactGrid = document.getElementById("contact-grid");
+    const contactEmpty = document.getElementById("contact-empty");
+    const contactIntro = document.getElementById("contact-intro");
+
+    const contactItems = [
+      businessContact.phoneDisplay && businessContact.phoneLink
+        ? { href: `tel:${businessContact.phoneLink}`, icon: "📞", title: "Call Now", text: businessContact.phoneDisplay }
+        : null,
+      businessContact.phoneDisplay && businessContact.whatsappNumber
+        ? { href: `https://wa.me/${businessContact.whatsappNumber}`, icon: "💬", title: "Order on WhatsApp", text: businessContact.phoneDisplay, external: true }
+        : null,
+      businessContact.email
+        ? { href: `mailto:${businessContact.email}`, icon: "✉️", title: "Email", text: businessContact.email }
+        : null,
+      businessContact.addressDisplay && businessContact.addressQuery
+        ? { href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(businessContact.addressQuery)}`, icon: "📍", title: "Get Directions", text: businessContact.addressDisplay, external: true }
+        : null,
+      businessContact.instagramHandle && businessContact.instagramUrl
+        ? { href: businessContact.instagramUrl, icon: "📸", title: "Instagram", text: businessContact.instagramHandle, external: true }
+        : null,
+      businessContact.facebookLabel && businessContact.facebookUrl
+        ? { href: businessContact.facebookUrl, icon: "📘", title: "Facebook", text: businessContact.facebookLabel, external: true }
+        : null
+    ].filter(Boolean);
+
+    if (contactItems.length === 0) {
+      contactGrid.hidden = true;
+      contactEmpty.hidden = false;
+      contactIntro.textContent = "Contact details have not yet been added.";
+    } else {
+      contactIntro.textContent = "Send an enquiry, place an order, or use one of the quick contact options.";
+      contactItems.forEach((item) => {
+        const link = document.createElement("a");
+        link.className = "contact-card";
+        link.href = item.href;
+        link.innerHTML = `
+          <span class="contact-icon" aria-hidden="true">${item.icon}</span>
+          <h3>${item.title}</h3>
+          <p>${item.text}</p>
+        `;
+
+        if (item.external) {
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        }
+
+        contactGrid.appendChild(link);
+      });
+    }
+
+    const contactForm = document.getElementById("contact-form");
+    const formStatus = document.getElementById("form-status");
+
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        formStatus.textContent = "Please complete your name and message.";
+        return;
+      }
+
+      const formData = new FormData(contactForm);
+      const name = String(formData.get("name") || "").trim();
+      const phone = String(formData.get("phone") || "").trim();
+      const email = String(formData.get("email") || "").trim();
+      const topic = String(formData.get("topic") || "General enquiry").trim();
+      const message = String(formData.get("message") || "").trim();
+
+      const enquiryLines = [
+        "Hello Lazy Larry's Coffee Shop!",
+        "",
+        `Name: ${name}`,
+        phone ? `Phone: ${phone}` : null,
+        email ? `Email: ${email}` : null,
+        `Enquiry: ${topic}`,
+        "",
+        message
+      ].filter(Boolean);
+
+      const enquiryText = encodeURIComponent(enquiryLines.join("\n"));
+
+      if (businessContact.whatsappNumber) {
+        formStatus.textContent = "Opening WhatsApp with your enquiry...";
+        window.open(`https://wa.me/${businessContact.whatsappNumber}?text=${enquiryText}`, "_blank", "noopener,noreferrer");
+        return;
+      }
+
+      if (businessContact.email) {
+        const subject = encodeURIComponent(`Website enquiry: ${topic}`);
+        formStatus.textContent = "Opening your email app with your enquiry...";
+        window.location.href = `mailto:${businessContact.email}?subject=${subject}&body=${enquiryText}`;
+        return;
+      }
+
+      formStatus.textContent = "Please add a WhatsApp number or email address in BUSINESS CONTACT SETTINGS.";
+    });
+
+    contactForm.addEventListener("reset", () => {
+      formStatus.textContent = "";
+    });
+
+    const footerPhone = document.getElementById("footer-phone");
+    const footerEmail = document.getElementById("footer-email");
+    const footerAddress = document.getElementById("footer-address");
+    const footerHours = document.getElementById("footer-hours");
+
+    if (businessContact.phoneDisplay && businessContact.phoneLink) {
+      footerPhone.textContent = businessContact.phoneDisplay;
+      footerPhone.href = `tel:${businessContact.phoneLink}`;
+    }
+
+    if (businessContact.email) {
+      footerEmail.textContent = businessContact.email;
+      footerEmail.href = `mailto:${businessContact.email}`;
+    }
+
+    if (businessContact.addressDisplay && businessContact.addressQuery) {
+      footerAddress.textContent = businessContact.addressDisplay;
+      footerAddress.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(businessContact.addressQuery)}`;
+      footerAddress.target = "_blank";
+      footerAddress.rel = "noopener noreferrer";
+    }
+
+    footerHours.innerHTML = "";
+    [businessContact.weekdayHours, businessContact.weekendHours]
+      .filter(Boolean)
+      .forEach((hours) => {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = hours;
+        footerHours.appendChild(paragraph);
+      });
+
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+
+    const larry = document.getElementById("larry");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const actions = [
+      "images/wave.webp",
+      "images/coffee.webp",
+      "images/walk.webp",
+      "images/cookie.webp",
+      "images/popup.webp",
+      "images/thumbsup.webp",
+      "images/laugh.webp",
+      "images/dance.webp",
+      "images/eat.webp",
+      "images/happy.webp"
+    ];
+
+    let currentLarry = 0;
+    let larryTimer, fadeTimer;
+    const nextPose = new Image();
+    nextPose.onload = () => {
+      if (!larryTimer || document.hidden) return;
+      larry.style.opacity = "0";
+      fadeTimer = setTimeout(() => {
+        larry.src = nextPose.src;
+        larry.style.opacity = "1";
+      }, 600);
+    };
+
+    function startLarryRotation() {
+      if (reduceMotion.matches || larryTimer) return;
+
+      larryTimer = window.setInterval(() => {
+        if (document.hidden) return;
+
+        currentLarry = (currentLarry + 1) % actions.length;
+        nextPose.src = actions[currentLarry];
+      }, 10000);
+    }
+
+    function stopLarryRotation() {
+      window.clearInterval(larryTimer);
+      clearTimeout(fadeTimer);
+      larryTimer = undefined;
+      larry.style.opacity = "1";
+    }
+
+    startLarryRotation();
+    function motionChanged(event) {
+      if (event.matches) stopLarryRotation();
+      else startLarryRotation();
+    }
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", motionChanged);
+    else reduceMotion.addListener(motionChanged);
+
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window && !reduceMotion.matches) {
+      const revealOnScroll = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0 });
+
+      revealElements.forEach((element) => revealOnScroll.observe(element));
+    } else {
+      revealElements.forEach((element) => element.classList.add("active"));
+    }
+  </script>
+</body>
+</html>
